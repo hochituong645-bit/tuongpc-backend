@@ -23,6 +23,12 @@ const sequelize = new Sequelize(
     timezone: '+07:00',
     dialectOptions: {
       charset: 'utf8mb4',
+      ...(process.env.DB_HOST && process.env.DB_HOST.includes('aivencloud.com') ? {
+        ssl: {
+          require: true,
+          rejectUnauthorized: false
+        }
+      } : {})
     },
   }
 );
